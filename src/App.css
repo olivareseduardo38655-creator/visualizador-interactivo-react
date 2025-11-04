@@ -1,0 +1,177 @@
+/* src/App.css - Estilos Finales y Tema Oscuro Premium */
+
+:root {
+  /* Variables de Color Premium */
+  --color-fondo-principal: #10101a; 
+  --color-contenedor: #1a1a2e; 
+  --color-texto-principal: #f0f0f0;
+  --color-texto-secundario: #a0a0c0; /* Gris azulado sutil para el storytelling */
+  --color-primario-activo: #007bff; 
+  --color-positivo: #28a745; 
+  --color-negativo: #dc3545; 
+  --color-borde-card: #2f3e5f; 
+}
+
+/* 1. Fondo Profundo y Tipografía General */
+body {
+  /* Fondo con Degradado radial sutil (Solución al fondo "feo") */
+  background: radial-gradient(circle at 10% 20%, #151525 0%, #10101a 90%);
+  color: var(--color-texto-principal); 
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+  padding: 0; 
+  margin: 0;
+  min-height: 100vh;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+}
+
+/* 2. Estilo del Contenedor de la Aplicación */
+.app-container {
+  max-width: 1200px;
+  width: 95%; 
+  margin: 30px auto;
+  padding: 35px;
+  background-color: var(--color-contenedor); 
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); 
+  text-align: center;
+}
+
+h1 {
+  color: var(--color-texto-secundario); 
+  margin-bottom: 30px;
+  font-size: 1.8em;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+/* 3. Estilos de Botones de Rango */
+.controles-rango {
+  margin: 20px 0 35px;
+  display: flex;
+  justify-content: center;
+  gap: 12px; 
+}
+
+.btn-rango {
+  background-color: #2b3a5e; 
+  border: none; 
+  color: #94b8ff;
+  padding: 8px 18px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.btn-rango:hover {
+  background-color: #3e4c6c;
+}
+
+.btn-rango.activo {
+  background-color: var(--color-primario-activo); 
+  color: white;
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.7); 
+}
+
+/* 4. Estilos de Indicadores (Tarjetas) */
+.indicadores-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.indicador-card {
+    background-color: #26344f; 
+    border-radius: 10px;
+    padding: 18px;
+    flex: 1; 
+    text-align: left;
+    border: 1px solid var(--color-borde-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.indicador-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.indicador-card .titulo {
+    color: var(--color-texto-secundario);
+    font-size: 0.85em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.indicador-card .valor-principal {
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--color-texto-principal);
+}
+
+.indicador-card .cambio-porcentaje {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+/* 5. Storytelling Section (Punto 2) */
+.storytelling-section {
+    text-align: left;
+    margin-top: 45px;
+    padding: 20px;
+    background-color: #16213e; 
+    border-top: 1px solid #2f3e5f;
+    border-radius: 0 0 18px 18px; /* Redondeo solo en la parte inferior */
+}
+
+.storytelling-section h2 {
+    color: #94b8ff;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.storytelling-section p {
+    color: var(--color-texto-secundario);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+
+/* 6. Responsive Design (Punto 1) */
+@media (max-width: 800px) {
+    /* El contenedor es más estrecho, sin márgenes grandes */
+    .app-container {
+        padding: 15px; 
+        margin: 10px auto;
+    }
+    
+    /* El título es más pequeño para adaptarse a la pantalla */
+    h1 {
+        font-size: 1.4em;
+        margin-bottom: 20px;
+    }
+
+    /* Las tarjetas se apilan verticalmente */
+    .indicadores-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0;
+    }
+    
+    /* Ajuste de tamaño de fuente dentro de la tarjeta */
+    .indicador-card .valor-principal {
+        font-size: 1.5em; 
+    }
+    
+    .btn-rango {
+        padding: 6px 10px; 
+    }
+}
